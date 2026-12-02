@@ -11,7 +11,7 @@ serial device server, another PC or a modern system.
 
 ## Download
 
-**[⬇ Serial Bridge 0.1.0 installer](https://github.com/goobenet/serialbridge/releases/download/v0.1.0/SerialBridge-Setup-0.1.0.exe)**
+**[⬇ Serial Bridge 0.1.1 installer](https://github.com/goobenet/serialbridge/releases/download/v0.1.1/SerialBridge-Setup-0.1.1.exe)**
 (Windows 10/11, 64-bit). All versions are on the [Releases](https://github.com/goobenet/serialbridge/releases) page.
 
 Everything is code-signed by **Optimized Media Group LLC** (EV certificate).
@@ -22,6 +22,10 @@ Everything is code-signed by **Optimized Media Group LLC** (EV certificate).
   - **TCP client:** dials out and reconnects automatically.
   - **TCP server:** listens for one client; a new connection replaces the old one.
   - **UDP:** a fixed remote, or reply to whoever sent last.
+- **Passthrough and tap:** wire two COM ports to each other and put the network beside the
+  link instead of in it. The TCP tap can see incoming data, see outgoing data and, if you
+  allow it, inject, so a second system can run in parallel with the real one. A slow or
+  absent tap client never holds up the serial link.
 - **Full serial settings:** 1200 to 115200 baud, 5 to 8 data bits, None/Odd/Even/Mark/Space
   parity, 1/1.5/2 stop bits, and RTS/CTS, DTR/DSR or XON/XOFF flow control.
 - **Virtual COM ports in one click.** The installer includes the com0com driver, and the app
@@ -38,7 +42,7 @@ Everything is code-signed by **Optimized Media Group LLC** (EV certificate).
 
 ## Install
 
-1. Run **`SerialBridge-Setup-0.1.0.exe`** and approve the Windows prompt. It should show
+1. Run **`SerialBridge-Setup-0.1.1.exe`** and approve the Windows prompt. It should show
    *Verified publisher: Optimized Media Group LLC*.
 2. Keep the defaults. Setup installs the app and its service, and the virtual COM port driver
    if it isn't already present.
@@ -65,14 +69,14 @@ A **portable zip** with the same signed files is also on the release page. Run
 Each release includes `SHA256SUMS.txt`. In PowerShell:
 
 ```powershell
-Get-FileHash .\SerialBridge-Setup-0.1.0.exe
+Get-FileHash .\SerialBridge-Setup-0.1.1.exe
 ```
 
-v0.1.0:
+v0.1.1:
 
 ```
-da1ae483240dd88ca24cf7298a1c6e71a93554c90fcf57fc9d9b0517c1a6881e  SerialBridge-Setup-0.1.0.exe
-fad56d1a2426b2d03cd1434c88c7bb67b6c42c3d77d337f0cc01a9e0466c1d92  SerialBridge-0.1.0-portable.zip
+88999f23e2af4e68dee4691bc0b85b1a7a4f8030ec3acbde5794344e23f0f86c  SerialBridge-Setup-0.1.1.exe
+eb2b90397acd0f68188e300029c47eff87f3444a516a2ee8680ee1925e674f02  SerialBridge-0.1.1-portable.zip
 ```
 
 ## Requirements and notes
